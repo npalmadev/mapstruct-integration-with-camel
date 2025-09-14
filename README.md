@@ -1,67 +1,72 @@
 # mapstruct-integration-with-camel
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+Este proyecto utiliza **Quarkus**, el framework de Java Supersónico y Subatómico, junto con **Apache Camel** para implementar rutas REST que procesan datos de empleados y generan objetos `EmployeeDto` a partir de datos laborales y de usuario. Además, se utiliza **MapStruct** para realizar el mapeo entre objetos de entrada y salida, demostrando dos variantes de uso en una misma lógica de ruta.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Tecnologías Utilizadas
 
-## Running the application in dev mode
+- **Quarkus**: Framework para aplicaciones Java.
+- **Apache Camel**: Integración y procesamiento de mensajes.
+- **MapStruct**: Herramienta para mapeo de objetos.
+- **Jakarta EE**: Anotaciones y contexto de aplicación.
+- **Lombok**: Reducción de código repetitivo en clases DTO.
+- **Maven**: Herramienta de construcción y gestión de dependencias.
 
-You can run your application in dev mode that enables live coding using:
+## Descripción del Proyecto
 
-```shell script
-./mvnw quarkus:dev
-```
+El proyecto implementa dos rutas principales (`addEmployeeOne` y `addEmployeeTwo`) que exponen un servicio REST para procesar datos de empleados. Ambas rutas comparten la misma lógica de negocio, pero utilizan **MapStruct** de dos maneras diferentes:
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+1. **Ruta `addEmployeeOne`**:
+   - El mapeo de objetos se realiza directamente desde la ruta utilizando el componente `bean` para invocar el método `map` del `EmployeeMapper`.
 
-## Packaging and running the application
+2. **Ruta `addEmployeeTwo`**:
+   - El mapeo de objetos se realiza dentro de un `Processor` personalizado (`MapEmployeeProcessor`), que encapsula la lógica de transformación.
 
-The application can be packaged using:
+### Rutas REST
 
-```shell script
-./mvnw package
-```
+- **POST /employee/add/one**: Procesa datos laborales y de usuario para generar un empleado utilizando el mapeo directo desde la ruta.
+- **POST /employee/add/two**: Procesa datos laborales y de usuario para generar un empleado utilizando un `Processor`.
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+### Procesadores Personalizados
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+- **`MapEmployeeProcessor`**: Realiza el mapeo de objetos `JobUserDto` a `EmployeeDto` utilizando `EmployeeMapper`.
+- **`GenerateErrorResponseProcessor`**: Genera un objeto `ErrorResponseDTO` en caso de errores, proporcionando detalles como el estado HTTP, la causa y el mensaje de la excepción.
 
-If you want to build an _über-jar_, execute the following command:
+## Enterprise Integration Patterns (EIP) y Componentes Camel Utilizados
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+La distinción entre un EIP (Enterprise Integration Pattern) y un Componente es uno de los conceptos más importantes en Apache Camel. Un EIP es un patrón de diseño que resuelve un problema recurrente en la integración de sistemas. 
+En Camel, los EIPs son los verbos de la ruta, le dicen qué hacer con el mensaje. Un componente es un adaptador que conecta Camel a un sistema o protocolo externo. Son los sustantivos de la ruta, la funcionalidad real que el EIP utiliza.
+En las rutas de este proyecto, se usan EIP como `to` para decirle a Camel que envíe el mensaje, y luego se especifica el componente (direct, log) para decirle a dónde enviarlo y qué tipo de acción debe realizarse.
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+### EIP Utilizados
 
-## Creating a native executable
+Puede consultar el sitio oficial de Camel para ver los EIP disponibles y su descripción
+https://camel.apache.org/components/4.14.x/eips/enterprise-integration-patterns.html
 
-You can create a native executable using:
+En este proyecto algunos de los EIP usados son: bean, choice, from, logger, process, to, marshal, unmarshal.
 
-```shell script
-./mvnw package -Dnative
-```
+### Componentes Camel Utilizados
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
+Puede consultar el sitio oficial de Camel para ver los componentes disponibles y su descripción
+https://camel.apache.org/components/4.14.x/index.html
 
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
+En este proyecto se usan componentes como: direct y log.
 
-You can then execute your native executable with: `./target/mapstruct-integration-with-camel-1.0.0-SNAPSHOT-runner`
+## Ejecución del Proyecto
 
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
+1. **Compilación y Ejecución**:
+   - Abre una terminal en la raíz del proyecto.
+   - Ejecuta el siguiente comando:
+     ```bash
+     mvn clean quarkus:dev
+     ```
 
-## Related Guides
+2. **Pruebas de las Rutas**:
+   - Envía solicitudes POST a los endpoints `/employee/add/one` y `/employee/add/two` con un cuerpo JSON válido.
+   - En el directorio base del proyecto hay una colección Postman
 
-- REST ([guide](https://quarkus.io/guides/rest)): A Jakarta REST implementation utilizing build time processing and Vert.x. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it.
-- Camel MapStruct ([guide](https://camel.apache.org/camel-quarkus/latest/reference/extensions/mapstruct.html)): Type Conversion using Mapstruct
 
-## Provided Code
+## Enlaces Relacionados
 
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+- [Apache Camel - Rest DSL](https://camel.apache.org/manual/latest/rest-dsl.html)
+- [MapStruct - Reference Guide](https://mapstruct.org/documentation/reference-guide/)
+- [Quarkus - Writing Camel Applications](https://quarkus.io/guides/camel)

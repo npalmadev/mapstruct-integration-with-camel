@@ -1,0 +1,72 @@
+{
+	"info": {
+		"_postman_id": "d37ef57f-a904-406e-bbb8-14e2b5330d27",
+		"name": "CamelPostmanCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30104063"
+	},
+	"item": [
+		{
+			"name": "Add employee one",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"job\": {\r\n        \"title\": \"Senior Developer\",\r\n        \"salary\": 85000\r\n    },\r\n    \"user\": {\r\n        \"id\": 123,\r\n        \"email\": \"pedro.rodriguez@example.com\",\r\n        \"name\": \"Pedro\",\r\n        \"lastName\": \"Rodríguez Pérez\",\r\n        \"age\": 34,\r\n        \"creationDate\": \"2023-04-06T10:30:00\",\r\n        \"address\": {\r\n            \"number\": \"42\",\r\n            \"street\": \"Calle Martí\",\r\n            \"state\": \"Pinar del Río\",\r\n            \"city\": \"Pinar del Río\"\r\n        }\r\n    }\r\n }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/employee/add/one",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"employee",
+						"add",
+						"one"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add employee two",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"job\": {\r\n        \"title\": \"Senior Developer\",\r\n        \"salary\": 85000\r\n    },\r\n    \"user\": {\r\n        \"id\": 123,\r\n        \"email\": \"pedro.rodriguez@example.com\",\r\n        \"name\": \"Pedro\",\r\n        \"lastName\": \"Rodríguez Pérez\",\r\n        \"age\": 34,\r\n        \"creationDate\": \"2023-04-06T10:30:00\",\r\n        \"address\": {\r\n            \"number\": \"42\",\r\n            \"street\": \"Calle Martí\",\r\n            \"state\": \"Pinar del Río\",\r\n            \"city\": \"Pinar del Río\"\r\n        }\r\n    }\r\n }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/employee/add/two",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"employee",
+						"add",
+						"two"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
