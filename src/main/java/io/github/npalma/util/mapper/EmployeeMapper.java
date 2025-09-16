@@ -15,23 +15,27 @@ public interface EmployeeMapper {
 
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "emailAddress", source = "user.email")
-    @Mapping(target = "fullName", expression = "java(getFullName(user.getName(), user.getLastName()))")
+    @Mapping(target = "fullName", expression = "java(getFullName(user))")
     @Mapping(target = "age", source = "user.age")
     @Mapping(target = "date", source = "user.creationDate")
-    @Mapping(target = "fullAddress", expression = "java(getFullAddress(user.getAddress()))")
+    @Mapping(target = "fullAddress", expression = "java(getFullAddress(user))")
     @Mapping(target = "jobTitle", source = "job.title")
     @Mapping(target = "jobSalary", source = "job.salary")
     EmployeeDto map(User user, Job job);
 
-    default String getFullAddress(Address address) {
-        if (address == null) return "";
-        return Stream.of(address.getNumber(), address.getStreet(), address.getState(), address.getCity())
+    default String getFullAddress(User user) {
+        if (user == null || user.getAddress() == null) {
+            return null;
+        }
+        return Stream.of(user.getAddress().getNumber(), user.getAddress().getStreet(),
+                        user.getAddress().getState(), user.getAddress().getCity())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(" "));
     }
 
-    default String getFullName(String name, String lastName) {
-        return Stream.of(name, lastName)
+    default String getFullName(User user) {
+        if (user == null ) return "";
+        return Stream.of(user.getName(), user.getLastName())
                 .filter(s -> s != null && !s.isEmpty())
                 .collect(Collectors.joining(" "));
     }

@@ -72,7 +72,7 @@ public class EmployeeRoute extends RouteBuilder {
 
         from("direct:addEmployeeTwo")
                 .routeId("add-employee-route-two")
-                .to("log:addEmployee?level=INFO&showAll=true")
+                .to("log:addEmployee?level=INFO&showAll=true").id("logAddEmployee")
                 .unmarshal().json(JsonLibrary.Jackson, JobUserDto.class)
                 .choice()
                     .when(simple("${body} == null || ${body.user} == null || ${body.job} == null"))
@@ -81,16 +81,17 @@ public class EmployeeRoute extends RouteBuilder {
                     .otherwise()
                         .log("Petición válida: procesando el mapeo del empleado.")
                         .process(mapEmployeeProcessor)
-                        .to("log:mappedEmployee?level=INFO&showAll=true")
+                        .to("log:mappedEmployee?level=INFO&showAll=true").id("logMappedEmployee")
                 .end()
-                .marshal().json(JsonLibrary.Jackson);
+                .marshal().json(JsonLibrary.Jackson)
+                .log("AddEmployeeTwo final response: ${body}");
 
         from("direct:internalServerError")
                 .routeId("errorInternal")
                 .process(generateErrorResponseProcessor)
                 .setHeader(Exchange.CONTENT_TYPE, constant(MediaType.APPLICATION_JSON))
                 .marshal().json(JsonLibrary.Jackson)
-                .stop();
+                .log("InternalServerError final response: ${body}");;
 
     }
 
